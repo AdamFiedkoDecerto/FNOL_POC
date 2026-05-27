@@ -1,0 +1,298 @@
+[
+    {
+        "id": "SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08",
+        "type": "tab",
+        "createdDate": "2026-05-27T08:49:36.428Z",
+        "label": "send_email",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "send_email",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_EOFd16D5F8B4ahSc",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "",
+        "path": "/sendEmail",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "post",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 120,
+        "y": 240,
+        "wires": [
+            [
+                "sd_lrDjONmbhhrkkBDS"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "send_email",
+        "functionName": "sd_EOFd16D5F8B4ahSc"
+    },
+    {
+        "id": "sd_lrDjONmbhhrkkBDS",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.resendBody = {\n  from: \"FNOL POC <onboarding@resend.dev>\",\n  to: [bh.input.body.to],\n  subject: bh.input.body.subject,\n  html: bh.input.body.html_body\n};",
+        "functionName": "sd_lrDjONmbhhrkkBDS",
+        "category": "Function",
+        "x": 225,
+        "y": 240,
+        "wires": [
+            [
+                "sd_37DtB5XgJ8t54G4o"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "send_email",
+        "generated": true
+    },
+    {
+        "id": "sd_37DtB5XgJ8t54G4o",
+        "type": "ServerHttpRequest",
+        "z": "SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "method": "post",
+        "methodMappingObj": {},
+        "urlMapping": "\"https://api.resend.com/emails\"",
+        "urlMappingObj": {
+            "mapVarType": "str",
+            "mapVarValue": "https://api.resend.com/emails"
+        },
+        "ret": "json",
+        "retMappingObj": {},
+        "reqBody": "bh.local.resendBody",
+        "reqBodyObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "resendBody"
+        },
+        "resultMapping": "bh.local.response",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "response"
+        },
+        "headers": {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer re_PGH9H4Jr_DUtFR7qTk5SGqCQRfKZ3NwdN"
+        },
+        "headersObj": [
+            {
+                "key": "Content-Type",
+                "defaultValue": "application/json"
+            },
+            {
+                "key": "Authorization",
+                "defaultValue": "Bearer re_PGH9H4Jr_DUtFR7qTk5SGqCQRfKZ3NwdN"
+            }
+        ],
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMappingObj": {},
+        "useAuthTypeMappingObj": {},
+        "useAuthUsername": "",
+        "useAuthUsernameMappingObj": "",
+        "useAuthPassword": "",
+        "useAuthPasswordMappingObj": "",
+        "useAuthToken": "",
+        "useAuthTokenMappingObj": "",
+        "useQueryString": false,
+        "tls": "",
+        "followRedirect": true,
+        "paytoqs": false,
+        "useAuthentication": false,
+        "rejectUnauthorized": false,
+        "proxy": "",
+        "useProxy": false,
+        "usetls": false,
+        "cookiesMapObj": {},
+        "cookiesList": {},
+        "switchStates": {
+            "cookies": "Map"
+        },
+        "editableListData": {},
+        "timeout": {
+            "type": "num",
+            "value": ""
+        },
+        "functionName": "sd_37DtB5XgJ8t54G4o",
+        "category": "HTTP",
+        "x": 325,
+        "y": 240,
+        "wires": [
+            [
+                "sd_boopHZvanwfdcrtn"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "send_email",
+        "generated": true
+    },
+    {
+        "id": "sd_boopHZvanwfdcrtn",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "const payload = bh.local.response?.payload || {};\nbh.local.status = 200\n\nif (payload.id) {\n  bh.local.output = {\n    success: true,\n    email_id: payload.id,\n    message: \"Email sent successfully\"\n  };\n} else {\n  bh.local.output = {\n    success: false,\n    error: payload.message || \"Failed to send email\",\n    debug: bh.local.response\n  };\n}",
+        "functionName": "sd_boopHZvanwfdcrtn",
+        "category": "Function",
+        "x": 420,
+        "y": 240,
+        "wires": [
+            [
+                "sd_tEpaq6SA8Osd7UN3"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "send_email",
+        "generated": true
+    },
+    {
+        "id": "sd_tEpaq6SA8Osd7UN3",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "output",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "bh.local",
+            "value": "status",
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": "bh.local.status",
+            "obj": "bh.local.output",
+            "send": "bh.local.output"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "sd_tEpaq6SA8Osd7UN3",
+        "category": "HTTP",
+        "x": 525,
+        "y": 240,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "send_email",
+        "generated": true
+    },
+    {
+        "id": "sd_G30dzc4AXlQxcZ88",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.status = 500\nbh.local.output = {error: \"Internal error\"}",
+        "functionName": "sd_G30dzc4AXlQxcZ88",
+        "category": "Function",
+        "x": 425,
+        "y": 400,
+        "wires": [
+            [
+                "sd_tEpaq6SA8Osd7UN3"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "send_email",
+        "generated": true
+    },
+    {
+        "id": "sd_hzhlx45iiuTYa2F7",
+        "type": "Catch",
+        "z": "SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "selectedNodes": "",
+        "selectCatchType": "allnodes",
+        "masternodeList": "",
+        "ignoreList": [
+            "sd_G30dzc4AXlQxcZ88",
+            "sd_tEpaq6SA8Osd7UN3"
+        ],
+        "functionName": "sd_hzhlx45iiuTYa2F7",
+        "category": "General",
+        "x": 345,
+        "y": 400,
+        "wires": [
+            [
+                "sd_G30dzc4AXlQxcZ88"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "send_email"
+    }
+]

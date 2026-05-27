@@ -1,0 +1,267 @@
+[
+    {
+        "id": "SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD",
+        "type": "tab",
+        "createdDate": "2026-05-26T07:05:18.023Z",
+        "label": "get_accident_details",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "get_accident_details",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_c9PtxX2w51uL1507",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "",
+        "path": "/accident",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "get",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [
+                {
+                    "key": "nationalId",
+                    "desc": "id",
+                    "type": "query",
+                    "required": true,
+                    "rowId": "sd_ZohDYfHGvYGvm0pi",
+                    "valid": true
+                },
+                {
+                    "key": "accidentNumber",
+                    "desc": "accident number",
+                    "type": "query",
+                    "required": true,
+                    "rowId": "sd_tzQKwRF8miQsmckF",
+                    "valid": true
+                }
+            ],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 85,
+        "y": 160,
+        "wires": [
+            [
+                "sd_cewDzVDATAytuH6w"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "get_accident_details",
+        "functionName": "sd_c9PtxX2w51uL1507"
+    },
+    {
+        "id": "sd_cewDzVDATAytuH6w",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.query = `SELECT \n    -- Claim Details\n    f.claimant_national_id AS \"claimantNationalId\",\n    f.claimant_name AS \"claimantName\",\n    f.mobile_number AS \"mobileNumber\",\n    f.iban AS \"iban\",\n    f.email AS \"email\",\n    f.submitted_at AS \"submittedAt\",\n\n    -- Accident Info\n    a.case_number AS \"accidentNumber\",\n    a.call_date AS \"accidentDate\",\n    a.location AS \"location\",\n    a.location_coordinates AS \"coordinates\",\n    a.city AS \"city\",\n    a.surveyor_name AS \"surveyor\",\n    a.accident_description AS \"description\",\n\n    -- Party 1 (claimant)\n    p1.name AS \"party1Name\",\n    p1.liability AS \"party1Liability\",\n    p1.car_make AS \"party1VehicleManufacturer\",\n    p1.car_model AS \"party1VehicleModel\",\n    p1.plate_no AS \"party1PlateNumber\",\n    p1.national_id AS \"party1NationalId\",\n    p1.sequence_number AS \"vehicleSequence\",\n    pi1.policy_number AS \"party1PolicyNumber\",\n    pi1.policy_expiry_date AS \"party1PolicyExpiryDate\",\n    pi1.ic_english_name AS \"party1InsuranceCompany\",\n\n    -- Party 2\n    p2.name AS \"party2Name\",\n    p2.liability AS \"party2Liability\",\n    p2.car_make AS \"party2VehicleManufacturer\",\n    p2.car_model AS \"party2VehicleModel\",\n    p2.plate_no AS \"party2PlateNumber\",\n    p2.national_id AS \"party2NationalId\",\n    pi2.policy_number AS \"party2PolicyNumber\",\n    pi2.policy_expiry_date AS \"party2PolicyExpiryDate\",\n    pi2.ic_english_name AS \"party2InsuranceCompany\"\n\nFROM accidents a\n\n-- Party 1 (claimant - nationalId i caseNumber)\nJOIN accident_parties p1 ON a.case_number = p1.case_number \n    AND p1.national_id = '${bh.input.query.nationalId}'\n\nJOIN party_insurance pi1 ON p1.sequence_number = pi1.sequence_number\n\n-- Party 2 \nJOIN accident_parties p2 ON a.case_number = p2.case_number \n    AND p2.national_id != '${bh.input.query.nationalId}'\n\nJOIN party_insurance pi2 ON p2.sequence_number = pi2.sequence_number\n\n-- FNOL submission\nLEFT JOIN fnol_submissions f ON a.case_number = f.accident_number\n    AND p1.national_id::VARCHAR = f.claimant_national_id\n\nWHERE a.case_number = '${bh.input.query.accidentNumber}'\nAND p1.national_id = '${bh.input.query.nationalId}'`",
+        "functionName": "sd_cewDzVDATAytuH6w",
+        "category": "Function",
+        "x": 205,
+        "y": 160,
+        "wires": [
+            [
+                "sd_NdLu1jdzK6E6gYv8"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_accident_details",
+        "generated": true
+    },
+    {
+        "id": "sd_NdLu1jdzK6E6gYv8",
+        "type": "ExecuteSql",
+        "z": "SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "databaseConfig": "sd_yoN4ho2PiMhoUiqx",
+        "resultMap": {
+            "type": "bh",
+            "value": "queryResults"
+        },
+        "multipleQuery": "",
+        "singleQuery": {
+            "type": "bh.local",
+            "value": "query"
+        },
+        "inputs": 1,
+        "outputs": 1,
+        "params": [],
+        "dbType": "postgres",
+        "functionName": "sd_NdLu1jdzK6E6gYv8",
+        "category": "Storage",
+        "x": 305,
+        "y": 160,
+        "wires": [
+            [
+                "sd_ZKjnG2or0JKAia5M"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_accident_details",
+        "generated": true
+    },
+    {
+        "id": "sd_b1RV7GTCRvcX6pq6",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "results",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "bh.local",
+            "value": "status",
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": "bh.local.status",
+            "obj": "bh.local.results",
+            "send": "bh.local.results"
+        },
+        "dataModelIsArray": false,
+        "cookies": [],
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "sd_b1RV7GTCRvcX6pq6",
+        "category": "HTTP",
+        "x": 625,
+        "y": 160,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_accident_details",
+        "generated": true
+    },
+    {
+        "id": "sd_jwnflDDypZoMiDzP",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.status = 500\nbh.local.results = {error: \"Internal error\"}",
+        "functionName": "sd_jwnflDDypZoMiDzP",
+        "category": "Function",
+        "x": 325,
+        "y": 300,
+        "wires": [
+            [
+                "sd_b1RV7GTCRvcX6pq6"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_accident_details",
+        "generated": true
+    },
+    {
+        "id": "sd_TLXTdPgMaIlWGElj",
+        "type": "Catch",
+        "z": "SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "selectedNodes": "all-nodes",
+        "selectCatchType": "allnodes",
+        "masternodeList": "",
+        "ignoreList": [
+            "sd_jwnflDDypZoMiDzP",
+            "sd_b1RV7GTCRvcX6pq6"
+        ],
+        "functionName": "sd_TLXTdPgMaIlWGElj",
+        "category": "General",
+        "x": 245,
+        "y": 300,
+        "wires": [
+            [
+                "sd_jwnflDDypZoMiDzP"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "get_accident_details"
+    },
+    {
+        "id": "sd_ZKjnG2or0JKAia5M",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.status = 200\nconst queryResults = bh.queryResults[0]\nbh.local.results = {\n    claimant: {\n      claimantNationalId: queryResults.claimantNationalId,\n      claimantName: queryResults.claimantName,\n      mobileNumber: queryResults.mobileNumber,\n      iban: queryResults.iban,\n      email: queryResults.email,\n      submittedAt: queryResults.submittedAt\n    },\n    accident: {\n      accidentNumber: queryResults.accidentNumber,\n      accidentDate: queryResults.accidentDate,\n      location: queryResults.location,\n      coordinates: queryResults.coordinates,\n      city: queryResults.city,\n      surveyor: queryResults.surveyor,\n      description: queryResults.description,\n      vehicleSequence: queryResults.vehicleSequence\n    },\n    party1: {\n      name: queryResults.party1Name,\n      liability: queryResults.party1Liability,\n      vehicleManufacturer: queryResults.party1VehicleManufacturer,\n      vehicleModel: queryResults.party1VehicleModel,\n      plateNumber: queryResults.party1PlateNumber,\n      nationalId: queryResults.party1NationalId,\n      policyNumber: queryResults.party1PolicyNumber,\n      policyExpiryDate: queryResults.party1PolicyExpiryDate,\n      insuranceCompany: queryResults.party1InsuranceCompany\n    },\n    party2: {\n      name: queryResults.party2Name,\n      liability: queryResults.party2Liability,\n      vehicleManufacturer: queryResults.party2VehicleManufacturer,\n      vehicleModel: queryResults.party2VehicleModel,\n      plateNumber: queryResults.party2PlateNumber,\n      nationalId: queryResults.party2NationalId,\n      policyNumber: queryResults.party2PolicyNumber,\n      policyExpiryDate: queryResults.party2PolicyExpiryDate,\n      insuranceCompany: queryResults.party2InsuranceCompany\n    }\n  };",
+        "functionName": "sd_ZKjnG2or0JKAia5M",
+        "category": "Function",
+        "x": 425,
+        "y": 140,
+        "wires": [
+            [
+                "sd_b1RV7GTCRvcX6pq6"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_accident_details",
+        "generated": true
+    }
+]

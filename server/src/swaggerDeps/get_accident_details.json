@@ -1,0 +1,28 @@
+{
+    "/accident": {
+        "get": {
+            "summary": "",
+            "description": "",
+            "consumes": [],
+            "produces": [],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "nationalId",
+                    "description": "id",
+                    "required": true
+                },
+                {
+                    "in": "query",
+                    "name": "accidentNumber",
+                    "description": "accident number",
+                    "required": true
+                }
+            ],
+            "responses": {},
+            "tags": [
+                "get_accident_details"
+            ]
+        }
+    }
+}

@@ -1,0 +1,65 @@
+{
+    "TYPE": {
+        "name": "TYPE",
+        "properties": {
+            "production": "client",
+            "ssdURL": "client",
+            "tenantName": "client",
+            "appName": "client",
+            "namespace": "client",
+            "useDefaultExceptionUI": "client",
+            "isIDSEnabled": "client",
+            "SSD_BASE_PATH": "server",
+            "SSD_DEFAULT_PORT": "server",
+            "webAppMountpoint": "both",
+            "CLOCK_TOLERANCE": "server",
+            "NGFORAGE_MOBILE_DRIVER": "client",
+            "postgresUsername": "server",
+            "postgresPassword": "server",
+            "db_host": "server",
+            "bearer_token_resend": "server"
+        }
+    },
+    "dev": {
+        "name": "dev",
+        "properties": {
+            "production": false,
+            "ssdURL": "http://localhost:8081/api/",
+            "tenantName": "neutrinos-training",
+            "appName": "fnol-be",
+            "namespace": "com.neutrinos-training.fnol-be",
+            "useDefaultExceptionUI": true,
+            "isIDSEnabled": "false",
+            "SSD_BASE_PATH": "/api",
+            "SSD_DEFAULT_PORT": "8081",
+            "webAppMountpoint": "web",
+            "CLOCK_TOLERANCE": "5",
+            "NGFORAGE_MOBILE_DRIVER": "INDEXED_DB",
+            "postgresUsername": "postgres.twjqqsjzjmbabztagnnn",
+            "postgresPassword": "WGpRf25ZlRq2NVRU",
+            "db_host": "aws-1-eu-central-1.pooler.supabase.com",
+            "bearer_token_resend": "Bearer re_PGH9H4Jr_DUtFR7qTk5SGqCQRfKZ3NwdN"
+        }
+    },
+    "prod": {
+        "name": "prod",
+        "properties": {
+            "production": true,
+            "ssdURL": "http://localhost:8081/api/",
+            "tenantName": "neutrinos-training",
+            "appName": "fnol-be",
+            "namespace": "com.neutrinos-training.fnol-be",
+            "useDefaultExceptionUI": true,
+            "isIDSEnabled": "false",
+            "SSD_BASE_PATH": "/api",
+            "SSD_DEFAULT_PORT": "8081",
+            "webAppMountpoint": "web",
+            "CLOCK_TOLERANCE": "5",
+            "NGFORAGE_MOBILE_DRIVER": "INDEXED_DB",
+            "postgresUsername": "postgres.twjqqsjzjmbabztagnnn",
+            "postgresPassword": "WGpRf25ZlRq2NVRU",
+            "db_host": "aws-1-eu-central-1.pooler.supabase.com",
+            "bearer_token_resend": "Bearer re_PGH9H4Jr_DUtFR7qTk5SGqCQRfKZ3NwdN"
+        }
+    }
+}

@@ -1,0 +1,306 @@
+[
+    {
+        "id": "SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG",
+        "type": "tab",
+        "createdDate": "2026-05-21T11:27:36.291Z",
+        "label": "get_fnol_check",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "get_fnol_check",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_HTwM7qeAHKB4TbJr",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "",
+        "path": "/fnol/dublicate-check",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "get",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [
+                {
+                    "key": "accidentNumber",
+                    "desc": "unique number of accident",
+                    "type": "query",
+                    "required": true,
+                    "rowId": "sd_lt61fHyvZoV92xz3",
+                    "valid": true
+                },
+                {
+                    "key": "nationalId",
+                    "desc": "unique national ID",
+                    "type": "query",
+                    "required": true,
+                    "rowId": "sd_idiMbbrTTTSNbV5a",
+                    "valid": true
+                }
+            ],
+            "produces": [],
+            "consumes": [
+                {
+                    "key": "application/json",
+                    "rowId": "sd_3O5veV84YrjuNRM0",
+                    "valid": true
+                }
+            ]
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 160,
+        "y": 180,
+        "wires": [
+            [
+                "sd_3D0RfVG7N73yS2ST"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "get_fnol_check",
+        "functionName": "sd_HTwM7qeAHKB4TbJr"
+    },
+    {
+        "id": "sd_DZ3v2wdSB3SCqCWe",
+        "type": "ExecuteSql",
+        "z": "SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "databaseConfig": "sd_yoN4ho2PiMhoUiqx",
+        "resultMap": {
+            "type": "bh.local",
+            "value": "queryResults"
+        },
+        "multipleQuery": "",
+        "singleQuery": {
+            "type": "bh.local",
+            "value": "checkQuery"
+        },
+        "inputs": 1,
+        "outputs": 1,
+        "params": [],
+        "dbType": "postgres",
+        "functionName": "sd_DZ3v2wdSB3SCqCWe",
+        "category": "Storage",
+        "x": 325,
+        "y": 180,
+        "wires": [
+            [
+                "sd_qguDTJCATBEtjPZp"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_fnol_check",
+        "generated": true
+    },
+    {
+        "id": "sd_3D0RfVG7N73yS2ST",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.checkQuery = `SELECT * FROM fnol_submissions WHERE accident_number = '${bh.input.query.accidentNumber}' AND claimant_national_id = '${bh.input.query.nationalId}' LIMIT 1`",
+        "functionName": "sd_3D0RfVG7N73yS2ST",
+        "category": "Function",
+        "x": 245,
+        "y": 180,
+        "wires": [
+            [
+                "sd_DZ3v2wdSB3SCqCWe"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_fnol_check",
+        "generated": true
+    },
+    {
+        "id": "sd_jE4YOLca92WjxcB3",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.status = 500\nbh.local.results = {error: \"Internal error\"}",
+        "functionName": "sd_jE4YOLca92WjxcB3",
+        "category": "Function",
+        "x": 405,
+        "y": 400,
+        "wires": [
+            [
+                "sd_KCUtrxdo3eJCp03f"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_fnol_check",
+        "generated": true
+    },
+    {
+        "id": "sd_Bd6b8iW8jeDqmtGV",
+        "type": "Catch",
+        "z": "SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "selectedNodes": "",
+        "selectCatchType": "allnodes",
+        "masternodeList": "",
+        "ignoreList": [
+            "sd_jE4YOLca92WjxcB3",
+            "sd_KCUtrxdo3eJCp03f"
+        ],
+        "functionName": "sd_Bd6b8iW8jeDqmtGV",
+        "category": "General",
+        "x": 325,
+        "y": 400,
+        "wires": [
+            [
+                "sd_jE4YOLca92WjxcB3"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "get_fnol_check"
+    },
+    {
+        "id": "sd_KCUtrxdo3eJCp03f",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "responseBody": {
+            "type": "bh.local",
+            "value": "results",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "bh.local",
+            "value": "status",
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": "bh.local.status",
+            "obj": "bh.local.results",
+            "send": "bh.local.results"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "rowId": "sd_g943gSQtClfdFT5Y",
+                    "valid": true
+                }
+            ],
+            "produces": [
+                {
+                    "key": "application/json",
+                    "rowId": "sd_MilKqWEYPQunlYpv",
+                    "valid": true
+                }
+            ],
+            "responses": [
+                {
+                    "key": "Duplicate check completed",
+                    "value": "200",
+                    "rowId": "sd_4sZFWE7Sizj9nWl1",
+                    "valid": true
+                },
+                {
+                    "key": "accidentNumber and nationalId are required",
+                    "value": "400",
+                    "rowId": "sd_j4Hckv7Yv6C8KBe9",
+                    "valid": true
+                },
+                {
+                    "key": "Internal server error",
+                    "value": "500",
+                    "rowId": "sd_zP7xB4NxaQT8szg2",
+                    "valid": true
+                }
+            ]
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "sd_KCUtrxdo3eJCp03f",
+        "category": "HTTP",
+        "x": 560,
+        "y": 200,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_fnol_check",
+        "generated": true
+    },
+    {
+        "id": "sd_qguDTJCATBEtjPZp",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.status = 200\nconst queryResults = bh.local.queryResults[0]\nbh.local.results ={\n    isUnique: queryResults ? false : true,\n    existingSubmission: queryResults ? bh.local.queryResults[0] : null\n}",
+        "functionName": "sd_qguDTJCATBEtjPZp",
+        "category": "Function",
+        "x": 445,
+        "y": 160,
+        "wires": [
+            [
+                "sd_KCUtrxdo3eJCp03f"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "get_fnol_check",
+        "generated": true
+    }
+]

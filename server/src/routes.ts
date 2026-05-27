@@ -1,0 +1,29 @@
+//CORE_REFERENCE_IMPORTS
+//CORE_REFERENCE_IMPORT-check_case_details-SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y
+import { check_case_details as SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y } from './sd-services/check_case_details';
+//CORE_REFERENCE_IMPORT-send_email-SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08
+import { send_email as SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08 } from './sd-services/send_email';
+//CORE_REFERENCE_IMPORT-execute_rules-SSD_SERVICE_ID_sd_Wz1MjqZ7jFMKeMaE
+import { execute_rules as SSD_SERVICE_ID_sd_Wz1MjqZ7jFMKeMaE } from './sd-services/execute_rules';
+//CORE_REFERENCE_IMPORT-post_fnol_submission-SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad
+import { post_fnol_submission as SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad } from './sd-services/post_fnol_submission';
+//CORE_REFERENCE_IMPORT-get_accident_details-SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD
+import { get_accident_details as SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD } from './sd-services/get_accident_details';
+//CORE_REFERENCE_IMPORT-get_fnol_check-SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG
+import { get_fnol_check as SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG } from './sd-services/get_fnol_check';
+
+export const UserRoutes = [
+//CORE_REFERENCE_PUSH_TO_ROUTE_ARRAY
+//CORE_REFERENCE_PUSH_TO_ROUTE_ARRAY-check_case_details-SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y
+SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y,
+//CORE_REFERENCE_PUSH_TO_ROUTE_ARRAY-send_email-SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08
+SSD_SERVICE_ID_sd_MaRHSA49pcLwZG08,
+//CORE_REFERENCE_PUSH_TO_ROUTE_ARRAY-execute_rules-SSD_SERVICE_ID_sd_Wz1MjqZ7jFMKeMaE
+SSD_SERVICE_ID_sd_Wz1MjqZ7jFMKeMaE,
+//CORE_REFERENCE_PUSH_TO_ROUTE_ARRAY-post_fnol_submission-SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad
+SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad,
+//CORE_REFERENCE_PUSH_TO_ROUTE_ARRAY-get_accident_details-SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD
+SSD_SERVICE_ID_sd_gJjU9PWh3z8tu0qD,
+//CORE_REFERENCE_PUSH_TO_ROUTE_ARRAY-get_fnol_check-SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG
+SSD_SERVICE_ID_sd_prgjuiHURn4kM4RG,
+];

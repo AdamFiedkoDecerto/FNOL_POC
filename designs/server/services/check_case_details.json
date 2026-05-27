@@ -1,0 +1,301 @@
+[
+    {
+        "id": "SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y",
+        "type": "tab",
+        "createdDate": "2026-05-27T09:47:01.642Z",
+        "label": "check_case_details",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "check_case_details",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_DF6oH2aJ4O1X7iZG",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "",
+        "path": "/checkCaseDetails/:cid",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "get",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [
+                {
+                    "key": "cid",
+                    "desc": "case ID",
+                    "type": "path",
+                    "required": true,
+                    "rowId": "sd_zmzO3fXn9k3dDKb3",
+                    "valid": true
+                }
+            ],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 180,
+        "y": 260,
+        "wires": [
+            [
+                "sd_bwh9ReiASqQfuija"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "check_case_details",
+        "functionName": "sd_DF6oH2aJ4O1X7iZG"
+    },
+    {
+        "id": "sd_oLpaTQoGhE9FhN1l",
+        "type": "ServerHttpRequest",
+        "z": "SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "method": "get",
+        "methodMappingObj": {},
+        "urlMapping": "bh.local.url",
+        "urlMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "url"
+        },
+        "ret": "json",
+        "retMappingObj": {},
+        "reqBodyObj": {
+            "mapVarType": "bh",
+            "mapVarValue": ""
+        },
+        "resultMapping": "bh.local.results",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "results"
+        },
+        "headers": {
+            "Authorization": "Bearer KLw1X_RBAXeSXEANMQnIfn6O8jmSr3oD1XHRe1G8hby"
+        },
+        "headersObj": [
+            {
+                "key": "Authorization",
+                "defaultValue": "Bearer KLw1X_RBAXeSXEANMQnIfn6O8jmSr3oD1XHRe1G8hby"
+            }
+        ],
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMappingObj": {},
+        "useAuthTypeMappingObj": {},
+        "useAuthUsername": "",
+        "useAuthUsernameMappingObj": "",
+        "useAuthPassword": "",
+        "useAuthPasswordMappingObj": "",
+        "useAuthToken": "",
+        "useAuthTokenMappingObj": "",
+        "useQueryString": false,
+        "tls": "",
+        "followRedirect": true,
+        "paytoqs": false,
+        "useAuthentication": false,
+        "rejectUnauthorized": false,
+        "proxy": "",
+        "useProxy": false,
+        "usetls": false,
+        "cookiesMapObj": {},
+        "cookiesList": {},
+        "switchStates": {
+            "cookies": "Map"
+        },
+        "editableListData": {},
+        "timeout": {
+            "type": "num",
+            "value": ""
+        },
+        "functionName": "sd_oLpaTQoGhE9FhN1l",
+        "category": "HTTP",
+        "x": 425,
+        "y": 260,
+        "wires": [
+            [
+                "sd_KUgzyVrFuBlLbIAR"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "check_case_details",
+        "generated": true
+    },
+    {
+        "id": "sd_bwh9ReiASqQfuija",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.url = `https://sandbox.neutrinos-apps.com/caseservice/case/instance/${bh.input.params.cid}`",
+        "functionName": "sd_bwh9ReiASqQfuija",
+        "category": "Function",
+        "x": 325,
+        "y": 260,
+        "wires": [
+            [
+                "sd_oLpaTQoGhE9FhN1l"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "check_case_details",
+        "generated": true
+    },
+    {
+        "id": "sd_UPoq84FKZZCEZueX",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "results",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "bh.local",
+            "value": "status",
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": "bh.local.status",
+            "obj": "bh.local.results",
+            "send": "bh.local.results"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "sd_UPoq84FKZZCEZueX",
+        "category": "HTTP",
+        "x": 640,
+        "y": 280,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "check_case_details",
+        "generated": true
+    },
+    {
+        "id": "sd_PpfN9CwDDPbpAh4o",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.status = 500\nbh.local.results = {error: \"Internal error\"}",
+        "functionName": "sd_PpfN9CwDDPbpAh4o",
+        "category": "Function",
+        "x": 445,
+        "y": 400,
+        "wires": [
+            [
+                "sd_UPoq84FKZZCEZueX"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "check_case_details",
+        "generated": true
+    },
+    {
+        "id": "sd_n5Tg7TG30FzS02fz",
+        "type": "Catch",
+        "z": "SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "selectedNodes": "all-nodes",
+        "selectCatchType": "allnodes",
+        "masternodeList": "",
+        "ignoreList": [
+            "sd_PpfN9CwDDPbpAh4o",
+            "sd_UPoq84FKZZCEZueX"
+        ],
+        "functionName": "sd_n5Tg7TG30FzS02fz",
+        "category": "General",
+        "x": 365,
+        "y": 400,
+        "wires": [
+            [
+                "sd_PpfN9CwDDPbpAh4o"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "check_case_details"
+    },
+    {
+        "id": "sd_KUgzyVrFuBlLbIAR",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_VOXeFRdu3TFG6o0Y",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.status = 200",
+        "functionName": "sd_KUgzyVrFuBlLbIAR",
+        "category": "Function",
+        "x": 525,
+        "y": 260,
+        "wires": [
+            [
+                "sd_UPoq84FKZZCEZueX"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "check_case_details",
+        "generated": true
+    }
+]

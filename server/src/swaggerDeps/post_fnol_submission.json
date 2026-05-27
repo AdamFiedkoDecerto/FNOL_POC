@@ -1,0 +1,22 @@
+{
+    "/fnolSubmission": {
+        "post": {
+            "summary": "",
+            "description": "",
+            "consumes": [],
+            "produces": [],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "fnolDetails",
+                    "description": "FNOL details",
+                    "required": true
+                }
+            ],
+            "responses": {},
+            "tags": [
+                "post_fnol_submission"
+            ]
+        }
+    }
+}

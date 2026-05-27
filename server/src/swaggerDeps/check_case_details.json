@@ -1,0 +1,22 @@
+{
+    "/checkCaseDetails/:cid": {
+        "get": {
+            "summary": "",
+            "description": "",
+            "consumes": [],
+            "produces": [],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "cid",
+                    "description": "case ID",
+                    "required": true
+                }
+            ],
+            "responses": {},
+            "tags": [
+                "check_case_details"
+            ]
+        }
+    }
+}

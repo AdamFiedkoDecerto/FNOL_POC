@@ -1,0 +1,22 @@
+{
+    "/execute-rules": {
+        "get": {
+            "summary": "",
+            "description": "",
+            "consumes": [],
+            "produces": [],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "reelsInputs",
+                    "description": "inputs",
+                    "required": true
+                }
+            ],
+            "responses": {},
+            "tags": [
+                "execute_rules"
+            ]
+        }
+    }
+}

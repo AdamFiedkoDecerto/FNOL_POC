@@ -1,0 +1,259 @@
+[
+    {
+        "id": "SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad",
+        "type": "tab",
+        "createdDate": "2026-05-26T11:59:32.540Z",
+        "label": "post_fnol_submission",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "post_fnol_submission",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_dSQXTgxQdHormmpu",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "",
+        "path": "/fnolSubmission",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "post",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [
+                {
+                    "key": "fnolDetails",
+                    "desc": "FNOL details",
+                    "type": "body",
+                    "required": true,
+                    "rowId": "sd_rrKSxf6SXijKQJr0",
+                    "valid": true
+                }
+            ],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 180,
+        "y": 140,
+        "wires": [
+            [
+                "sd_qafdhGDC9rccRSHD"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "post_fnol_submission",
+        "functionName": "sd_dSQXTgxQdHormmpu"
+    },
+    {
+        "id": "sd_XpaiH0VHB3RndIqX",
+        "type": "ExecuteSql",
+        "z": "SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "databaseConfig": "sd_yoN4ho2PiMhoUiqx",
+        "resultMap": {
+            "type": "bh.local",
+            "value": "queryResults"
+        },
+        "multipleQuery": "",
+        "singleQuery": {
+            "type": "bh.local",
+            "value": "query"
+        },
+        "inputs": 1,
+        "outputs": 1,
+        "params": [],
+        "dbType": "postgres",
+        "functionName": "sd_XpaiH0VHB3RndIqX",
+        "category": "Storage",
+        "x": 385,
+        "y": 140,
+        "wires": [
+            [
+                "sd_xO1oTHHycGTWLINA"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "post_fnol_submission",
+        "generated": true
+    },
+    {
+        "id": "sd_qafdhGDC9rccRSHD",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.query = `INSERT INTO fnol_submissions \n(accident_number, vehicle_sequence, claimant_national_id, claimant_name, mobile_number, email, iban, status)\nVALUES \n('${bh.input.body.accidentNumber}', '${bh.input.body.vehicleSequence}', '${bh.input.body.claimantNationalId}', '${bh.input.body.claimantName}', '${bh.input.body.mobileNumber}', '${bh.input.body.email}', '${bh.input.body.iban}', 'SUBMITTED')\nRETURNING \n    id,\n    accident_number AS \"accidentNumber\",\n    vehicle_sequence AS \"vehicleSequence\",\n    claimant_national_id AS \"claimantNationalId\",\n    claimant_name AS \"claimantName\",\n    mobile_number AS \"mobileNumber\",\n    email,\n    iban,\n    status,\n    submitted_at AS \"submittedAt\"`",
+        "functionName": "sd_qafdhGDC9rccRSHD",
+        "category": "Function",
+        "x": 305,
+        "y": 140,
+        "wires": [
+            [
+                "sd_XpaiH0VHB3RndIqX"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "post_fnol_submission",
+        "generated": true
+    },
+    {
+        "id": "sd_aRgN3mbPvGpC1HQ2",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "results",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "bh.local",
+            "value": "status",
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": "bh.local.status",
+            "obj": "bh.local.results",
+            "send": "bh.local.results"
+        },
+        "dataModelIsArray": false,
+        "cookies": [],
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "sd_aRgN3mbPvGpC1HQ2",
+        "category": "HTTP",
+        "x": 560,
+        "y": 140,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "post_fnol_submission",
+        "generated": true
+    },
+    {
+        "id": "sd_bDp8EUTAsYcF8JAm",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.status = 500\nbh.local.results = {error: \"Internal error\"}",
+        "functionName": "sd_bDp8EUTAsYcF8JAm",
+        "category": "Function",
+        "x": 385,
+        "y": 300,
+        "wires": [
+            [
+                "sd_aRgN3mbPvGpC1HQ2"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "post_fnol_submission",
+        "generated": true
+    },
+    {
+        "id": "sd_8k2nFWDtxTULyHTf",
+        "type": "Catch",
+        "z": "SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "selectedNodes": "all-nodes",
+        "selectCatchType": "allnodes",
+        "masternodeList": "",
+        "ignoreList": [
+            "sd_bDp8EUTAsYcF8JAm",
+            "sd_aRgN3mbPvGpC1HQ2"
+        ],
+        "functionName": "sd_8k2nFWDtxTULyHTf",
+        "category": "General",
+        "x": 305,
+        "y": 300,
+        "wires": [
+            [
+                "sd_bDp8EUTAsYcF8JAm"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "post_fnol_submission"
+    },
+    {
+        "id": "sd_xO1oTHHycGTWLINA",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_QAWnx06gEkMY80Ad",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.status = 200\nbh.local.results = {status: \"FNOL created\"}",
+        "functionName": "sd_xO1oTHHycGTWLINA",
+        "category": "Function",
+        "x": 465,
+        "y": 140,
+        "wires": [
+            [
+                "sd_aRgN3mbPvGpC1HQ2"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "post_fnol_submission",
+        "generated": true
+    }
+]

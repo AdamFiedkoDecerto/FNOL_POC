@@ -1,0 +1,42 @@
+{
+    "/fnol/dublicate-check": {
+        "get": {
+            "summary": "",
+            "description": "",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "accidentNumber",
+                    "description": "unique number of accident",
+                    "required": true
+                },
+                {
+                    "in": "query",
+                    "name": "nationalId",
+                    "description": "unique national ID",
+                    "required": true
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Duplicate check completed"
+                },
+                "400": {
+                    "description": "accidentNumber and nationalId are required"
+                },
+                "500": {
+                    "description": "Internal server error"
+                }
+            },
+            "tags": [
+                "get_fnol_check"
+            ]
+        }
+    }
+}

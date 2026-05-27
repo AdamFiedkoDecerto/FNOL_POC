@@ -1,0 +1,13 @@
+{
+    "displayName": "FNOL-BE",
+    "appName": "fnol-be",
+    "description": "Backend app for FNOL system",
+    "lastModified": "2026-05-21T11:24:35.663Z",
+    "imgSourcePath": "",
+    "version": "1.0.0",
+    "appType": "apiOnly",
+    "templateName": "blank",
+    "createDate": "2026-05-21T11:24:10.118Z",
+    "analyticsId": "78f9fab5-6133-2e37-e389-ca133eab3ee4",
+    "createdStudioVersion": "9.3.0"
+}
