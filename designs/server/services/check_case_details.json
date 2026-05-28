@@ -82,7 +82,7 @@
         "viewType": "server",
         "nodeType": "flow",
         "name": "",
-        "method": "get",
+        "method": "post",
         "methodMappingObj": {},
         "urlMapping": "bh.local.url",
         "urlMappingObj": {
@@ -91,9 +91,10 @@
         },
         "ret": "json",
         "retMappingObj": {},
+        "reqBody": "bh.local.body",
         "reqBodyObj": {
-            "mapVarType": "bh",
-            "mapVarValue": ""
+            "mapVarType": "bh.local",
+            "mapVarValue": "body"
         },
         "resultMapping": "bh.local.results",
         "resultMappingObj": {
@@ -101,12 +102,12 @@
             "mapVarValue": "results"
         },
         "headers": {
-            "Authorization": "Bearer KLw1X_RBAXeSXEANMQnIfn6O8jmSr3oD1XHRe1G8hby"
+            "Authorization": "Bearer l3HYSumraJso1rBV6-E9Z3A2pAmEN7bNCnKZvBu2Iqs"
         },
         "headersObj": [
             {
                 "key": "Authorization",
-                "defaultValue": "Bearer KLw1X_RBAXeSXEANMQnIfn6O8jmSr3oD1XHRe1G8hby"
+                "defaultValue": "Bearer l3HYSumraJso1rBV6-E9Z3A2pAmEN7bNCnKZvBu2Iqs"
             }
         ],
         "headerMappingObj": {},
@@ -160,7 +161,7 @@
         "viewType": "common",
         "nodeType": "flow",
         "name": "",
-        "script": "bh.local.url = `https://sandbox.neutrinos-apps.com/caseservice/case/instance/${bh.input.params.cid}`",
+        "script": "bh.local.url = `https://alpha-pt.neutrinos-apps.com/caseservice/case/instance/fetch`\nbh.local.body = {\"cid\": `${bh.input.params.cid}`, \"fetchTaskIfPresent\": true, \"fetchSignalIfPresent\": true}",
         "functionName": "sd_bwh9ReiASqQfuija",
         "category": "Function",
         "x": 325,
@@ -201,6 +202,7 @@
             "send": "bh.local.results"
         },
         "dataModelIsArray": false,
+        "cookies": [],
         "inputs": 1,
         "outputs": 0,
         "erd": "",

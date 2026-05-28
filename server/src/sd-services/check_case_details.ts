@@ -126,7 +126,12 @@ export class check_case_details {
       parentSpanInst
     );
     try {
-      bh.local.url = `https://sandbox.neutrinos-apps.com/caseservice/case/instance/${bh.input.params.cid}`;
+      bh.local.url = `https://alpha-pt.neutrinos-apps.com/caseservice/case/instance/fetch`;
+      bh.local.body = {
+        cid: `${bh.input.params.cid}`,
+        fetchTaskIfPresent: true,
+        fetchSignalIfPresent: true,
+      };
       this.tracerService.sendData(spanInst, bh);
       bh = await this.sd_oLpaTQoGhE9FhN1l(bh, parentSpanInst);
       //appendnew_next_sd_bwh9ReiASqQfuija
@@ -147,14 +152,14 @@ export class check_case_details {
       let requestOptions: any = {
         url: bh.local.url,
         timeout: 30000,
-        method: 'get',
+        method: 'post',
         headers: {
-          Authorization: 'Bearer KLw1X_RBAXeSXEANMQnIfn6O8jmSr3oD1XHRe1G8hby',
+          Authorization: 'Bearer l3HYSumraJso1rBV6-E9Z3A2pAmEN7bNCnKZvBu2Iqs',
         },
         followRedirects: true,
         cookies: undefined,
         authType: undefined,
-        body: undefined,
+        body: bh.local.body,
         paytoqs: false,
         proxyConfig: undefined,
         tlsConfig: undefined,
