@@ -177,7 +177,7 @@ RETURNING
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.queryResults = await new GenericRDBMSOperations().executeSQL(
         connectionName,

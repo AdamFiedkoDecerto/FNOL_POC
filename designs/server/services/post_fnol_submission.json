@@ -83,6 +83,7 @@
         "nodeType": "flow",
         "name": "",
         "databaseConfig": "sd_yoN4ho2PiMhoUiqx",
+        "queryType": "",
         "resultMap": {
             "type": "bh.local",
             "value": "queryResults"
@@ -95,6 +96,7 @@
         "inputs": 1,
         "outputs": 1,
         "params": [],
+        "paramMappingObj": {},
         "dbType": "postgres",
         "functionName": "sd_XpaiH0VHB3RndIqX",
         "category": "Storage",

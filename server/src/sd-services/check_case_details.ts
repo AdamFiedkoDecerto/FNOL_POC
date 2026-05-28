@@ -127,10 +127,11 @@ export class check_case_details {
     );
     try {
       bh.local.url = `https://alpha-pt.neutrinos-apps.com/caseservice/case/instance/fetch`;
+      const cid = Number(bh.input.params.cid);
       bh.local.body = {
-        cid: `${bh.input.params.cid}`,
-        fetchTaskIfPresent: true,
-        fetchSignalIfPresent: true,
+        cid: cid,
+        fetchTaskIfPresent: false,
+        fetchSignalIfPresent: false,
       };
       this.tracerService.sendData(spanInst, bh);
       bh = await this.sd_oLpaTQoGhE9FhN1l(bh, parentSpanInst);
@@ -154,7 +155,7 @@ export class check_case_details {
         timeout: 30000,
         method: 'post',
         headers: {
-          Authorization: 'Bearer l3HYSumraJso1rBV6-E9Z3A2pAmEN7bNCnKZvBu2Iqs',
+          Authorization: 'Bearer 6kXOvNNZGdwSf5VoddtfxNC1FKFez_olTko87LtfL-9',
         },
         followRedirects: true,
         cookies: undefined,
