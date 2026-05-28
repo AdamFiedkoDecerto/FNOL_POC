@@ -102,12 +102,12 @@
             "mapVarValue": "results"
         },
         "headers": {
-            "Authorization": "Bearer 6kXOvNNZGdwSf5VoddtfxNC1FKFez_olTko87LtfL-9"
+            "Authorization": "Bearer eq7WTbQrFN7_6ShmQWKiNVgnsiGwXiASYMs3f-lwZC-"
         },
         "headersObj": [
             {
                 "key": "Authorization",
-                "defaultValue": "Bearer 6kXOvNNZGdwSf5VoddtfxNC1FKFez_olTko87LtfL-9"
+                "defaultValue": "Bearer eq7WTbQrFN7_6ShmQWKiNVgnsiGwXiASYMs3f-lwZC-"
             }
         ],
         "headerMappingObj": {},

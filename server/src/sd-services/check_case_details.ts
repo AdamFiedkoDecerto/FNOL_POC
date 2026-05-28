@@ -155,7 +155,7 @@ export class check_case_details {
         timeout: 30000,
         method: 'post',
         headers: {
-          Authorization: 'Bearer 6kXOvNNZGdwSf5VoddtfxNC1FKFez_olTko87LtfL-9',
+          Authorization: 'Bearer eq7WTbQrFN7_6ShmQWKiNVgnsiGwXiASYMs3f-lwZC-',
         },
         followRedirects: true,
         cookies: undefined,
