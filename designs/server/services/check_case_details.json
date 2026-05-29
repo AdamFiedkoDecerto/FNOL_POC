@@ -30,6 +30,7 @@
         "acceptFileUpload": false,
         "useDataModel": false,
         "dataModelIsArray": false,
+        "uploadFileOptions": "",
         "erd": "",
         "erdName": "",
         "entity": "",
@@ -102,12 +103,12 @@
             "mapVarValue": "results"
         },
         "headers": {
-            "Authorization": "Bearer eq7WTbQrFN7_6ShmQWKiNVgnsiGwXiASYMs3f-lwZC-"
+            "Authorization": "Bearer K5A6uguifPWm51BPYpqEav17bKxZi8xIKUETO13JGfB"
         },
         "headersObj": [
             {
                 "key": "Authorization",
-                "defaultValue": "Bearer eq7WTbQrFN7_6ShmQWKiNVgnsiGwXiASYMs3f-lwZC-"
+                "defaultValue": "Bearer K5A6uguifPWm51BPYpqEav17bKxZi8xIKUETO13JGfB"
             }
         ],
         "headerMappingObj": {},
